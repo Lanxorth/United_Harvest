@@ -1,6 +1,6 @@
 # 📖 Bible Narrative — United Harvest
 
-## 1. 🌍 Contexte & Pitch : *La Vallée de Val-Oubli*
+## 1. 🌍 Contexte & Pitch : *L'Archipel des Cimes-Vives*
 
 ### Le Concept
 Au-dessus d'une mer de nuages infinie flotte **l'Archipel des Cimes-Vives**, un ensemble d'îles suspendues maintenues dans les airs par d'anciens cristaux d'éther enracinés dans la roche. Au cœur de cet archipel se trouve **Val-Oubli**, l'île centrale qui servait autrefois de port aérien et de carrefour commercial entre les différentes îles.
