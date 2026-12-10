@@ -1,6 +1,6 @@
 To-do
 
-L senario avec ai 
+Le senario avec ai 
 road map en iteration core gameplay loop min
 backlog avec score de productiviter 
 definir sprint en fonction du score 
