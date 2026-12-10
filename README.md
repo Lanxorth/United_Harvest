@@ -1,16 +1,3 @@
-To-do
-
-Le senario avec ai 
-road map en iteration core gameplay loop min
-backlog avec score de productiviter 
-definir sprint en fonction du score 
-
-
-
-
-
-
-
 # 🎮 United Harvest
 
 Un jeu d'aventure et de simulation de vie développé avec Unreal Engine 5.
