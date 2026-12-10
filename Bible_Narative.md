@@ -45,4 +45,4 @@ Conformément au concept du jeu, **aucun ordre n'est imposé**. La progression r
   * *Déblocage :* Accès à **l'Île des Carrières Souterraines** (astéroïde rocheux riche en minerais rares) et aux plans de construction avancés.
 * **Palier 3 — L'Âge d'Or des Cimes-Vives (Toutes les demandes principales + Village aménagé) :**
   * *Événement narratif :* Grande Fête des Vents organisée sur la place centrale. Soren déchiffre le secret des cristaux : l'archipel forme un réseau harmonique que le joueur a réactivé en redonnant vie à Val-Oubli.
-  * *Déblocage :* Ouverture du passage vers **le Sanctuaire Céleste** (l'île la plus haute de l'archipel, zone end-game d'exploration) et mode bac à sable libre sur l'ensemble des îles.
+  * *Déblocage :* Ouverture du passage vers **le Sanctuaire Céleste** (l'île la plus haute de l'archipel, zone end-game d'exploration).
