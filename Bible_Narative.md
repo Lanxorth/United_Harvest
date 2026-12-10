@@ -7,6 +7,8 @@ Au-dessus d'une mer de nuages infinie flotte **l'Archipel des Cimes-Vives**, un 
 
 À la suite d'un dérèglement des courants aériens et de l'affaiblissement des cristaux d'ancrage, les **Ponts Célestes** et les **quais d'amarres** reliant Val-Oubli aux îles voisines se sont effondrés. Isolé au milieu du ciel, le village a perdu la majorité de sa population, partie vers les grandes cités-nuages. Seule une poignée d'habitants est restée, incapable de réparer les infrastructures par manque de main-d'œuvre et de matériaux.
 
+Les Créatures d'Éther : Les îles sauvages de l'archipel abritent des créatures élémentaires pacifiques ou territoriales attirées par l'énergie des cristaux. En leur offrant de la nourriture préparée ou des friandises infusées à l'éther, le joueur peut apprivoiser ces monstres : ils rejoignent alors la Grange Céleste de Val-Oubli, accompagnent le joueur au combat sur les îles dangereuses ou entretiennent automatiquement les cultures de l'île.
+
 ### L'arrivée du joueur
 Le joueur incarne un **Bâtisseur Céleste itinérant** (ou l'héritier d'un ancien maître-artisan de l'archipel) qui accoste sur le dernier quai praticable de Val-Oubli avec pour seul bagage ses outils de base. Plutôt que de recevoir un ordre de mission strict, le joueur se voit confier la **clé de l'Atelier Communal** : il est libre d'explorer l'île principale, de récolter des ressources et de décider quel quartier restaurer ou quel habitant aider en premier.
 
@@ -27,6 +29,7 @@ Chaque habitant incarne un pilier du village et débloque une mécanique ou une 
 | **Mireille** | Aubergiste & Cuisinière *(Place du Phare)* | Chaleureuse, bavarde, véritable mémoire vivante de Val-Oubli. | **Ingrédients sauvages** (champignons, baies, poissons). | Rouvre la **Taverne**, lieu de rassemblement qui booste l'endurance du joueur. |
 | **Soren** | Archiviste & Cartographe *(Observatoire)* | Réservé, intellectuel, fasciné par les ruines autour du village. | **Fragments de tablettes & Parchemins** trouvés hors du village. | Révèle la **carte des zones inexplorées** et l'histoire cachée de la vallée. |
 | **Lina** | Artisane & Décoratrice *(Atelier des Voiles)* | Créative, enthousiaste, veut rendre le village accueillant. | **Fibres végétales, Argile & Pigments naturels**. | Débloque la **personnalisation esthétique** (chemins, lampadaires, façades). |
+| **Bram** | Éleveur & Dompteur *(Grange Céleste)* | Calme, patient, comprend le langage des créatures d'éther. | **Foin des nuages & Bois d'altitude pour réparer l'enclos aérien.**. | Débloque la **Grange Céleste**, les **Friandises d'apprivoisement** et l'assignation des monstres aux champs. |
 
 ---
 
