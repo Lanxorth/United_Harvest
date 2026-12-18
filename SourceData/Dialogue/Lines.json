@@ -1,0 +1,44 @@
+[
+  {
+    "Name": "Test_Intro_01",
+    "SpeakerID": "Fermier",
+    "Text": "Salut voyageur ! Tu cherches du travail ?",
+    "NextLineID": "None",
+    "ChoiceIDs": [
+      "Test_Intro_Yes",
+      "Test_Intro_Field",
+      "Test_Intro_No"
+    ],
+    "SetFlags": [],
+    "EventID": "None"
+  },
+  {
+    "Name": "Test_Intro_Accept",
+    "SpeakerID": "Fermier",
+    "Text": "Parfait ! Plante des patates dans le champ derrière la ferme.",
+    "NextLineID": "None",
+    "ChoiceIDs": [],
+    "SetFlags": [
+      "QuestPotatoAccepted"
+    ],
+    "EventID": "Event_QuestPotatoStart"
+  },
+  {
+    "Name": "Test_Intro_Refuse",
+    "SpeakerID": "Fermier",
+    "Text": "Dommage... Reviens me voir si tu changes d'avis.",
+    "NextLineID": "None",
+    "ChoiceIDs": [],
+    "SetFlags": [],
+    "EventID": "None"
+  },
+  {
+    "Name": "Test_Intro_FieldAnswer",
+    "SpeakerID": "Fermier",
+    "Text": "Derrière la ferme, tu ne peux pas le rater.",
+    "NextLineID": "None",
+    "ChoiceIDs": [],
+    "SetFlags": [],
+    "EventID": "None"
+  }
+]

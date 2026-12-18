@@ -1,0 +1,29 @@
+[
+  {
+    "Name": "Test_Intro_Yes",
+    "Text": "Oui, j'ai besoin de travail.",
+    "NextLineID": "Test_Intro_Accept",
+    "RequiredFlag": "None",
+    "ForbiddenFlag": "QuestPotatoAccepted",
+    "SetFlag": "None",
+    "EventID": "None"
+  },
+  {
+    "Name": "Test_Intro_Field",
+    "Text": "Où est le champ déjà ?",
+    "NextLineID": "Test_Intro_FieldAnswer",
+    "RequiredFlag": "QuestPotatoAccepted",
+    "ForbiddenFlag": "None",
+    "SetFlag": "None",
+    "EventID": "None"
+  },
+  {
+    "Name": "Test_Intro_No",
+    "Text": "Non merci.",
+    "NextLineID": "Test_Intro_Refuse",
+    "RequiredFlag": "None",
+    "ForbiddenFlag": "None",
+    "SetFlag": "None",
+    "EventID": "None"
+  }
+]

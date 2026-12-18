@@ -1,0 +1,7 @@
+[
+  {
+    "Name": "NPC_Test_Intro",
+    "StartLineID": "Test_Intro_01",
+    "Description": "Dialogue de test pour BP_TestInteractNPC."
+  }
+]
