@@ -383,89 +383,86 @@ Les entrées les plus récentes sont en bas.
 **Reste à faire**
 - Refonte des ennemis : créer la structure et la DataTable des ennemis, l'énumérateur d'ID, le calcul du multiplicateur par niveau et la fonction de drops, puis faire lire sa ligne à `BP_BaseEnemy`.
 - Supprimer ou remplacer la classe C++ `ABaseenemy`, qui n'est pas utilisée.
-
-
----
-
-## Diagnostic : le packaging Windows échoue
-
-**Ce qui a été fait**
-- Lecture de l'Output Log (`Saved/Logs/United_Harvest.log`) des deux tentatives de packaging (Windows, Shipping).
-- Le code C++ compile sans erreur (37 actions, « Result: Succeeded »), y compris les nouveaux dossiers Farming, Dialogue, Save, Settings et Stats.
-- L'échec vient du cook. Il plante (assertion `!Hash.IsZero()` dans `AnimSequence.cpp`) sur `anim_WheelBarrow_idle` et `anim_WheelBarrow_walk` (`/Game/ThirdParty/FarmerPack/Animations/Props/`). Ces deux animations pointent encore vers l'ancien squelette `/Game/Asset/3D_LOW_POLY_FarmerPack/Props/SK_WheelBarrow_Skeleton`, qui n'existe plus depuis que le pack a été déplacé dans `ThirdParty/FarmerPack` (pas de redirecteur). Le squelette existe bien au nouvel endroit : `/Game/ThirdParty/FarmerPack/Props/SK_WheelBarrow_Skeleton`.
-- Deuxième problème, non bloquant : `BP_Block` a pour parent `/Game/ThirdPerson/Blueprints/Interaction/ItemData/Props/BP_BaseProp`, qui a été déplacé dans `/Game/UnitedHarvest/Items/Props/BP_BaseProp`. Aucun asset ne référence `BP_Block`.
-- Aucun asset ni code modifié.
-
-**Fichiers touchés**
-- Aucun (lecture seule).
-
-**Reste à faire**
-- Réassigner le squelette `SK_WheelBarrow_Skeleton` aux deux animations de brouette (ou les supprimer, ainsi que la map démo `FarmerPack/Maps/Farmer` et `WheelBarrow_BP` qui les utilisent), puis relancer le packaging.
-- Reparenter `BP_Block` sur `/Game/UnitedHarvest/Items/Props/BP_BaseProp`, ou le supprimer.
-
-
----
-
-## Suppression des animations de brouette cassées
-
-**Ce qui a été fait**
-- À la demande de BN, suppression des assets démo du FarmerPack qui faisaient planter le cook : les deux animations de brouette (squelette introuvable), la map démo et le Blueprint de brouette qui les utilisaient. Aucun autre asset ne les référençait.
-- Sauvegarde des fichiers d'origine avant suppression.
-- Scan de tout `/Game` : d'autres assets pointent encore vers d'anciens chemins (dossiers déplacés sans redirecteur). Les assets cibles existent tous au nouvel endroit :
-  - `ThirdParty/FarmerPack/Props/SKM_WheelBarrow` → ancien squelette et physics asset dans `/Game/Asset/3D_LOW_POLY_FarmerPack/` (risque de plantage au cook, comme les anims).
-  - `ThirdParty/FarmerPack/Characters/Mesh/PA_Farmer_male_PhysicsAsset` → ancien `SKM_Farmer_male`.
-  - `SM_Patate_Stade_1` à `5` (`UnitedHarvest/World/Crops/Potato/Meshes`) → anciens matériaux `/Game/Asset/Potato/Materials/PdT_*`.
-  - `BP_Patate` → anciens meshes `/Game/Asset/Potato/Meshes/SM_Patate_Stade_*`.
-  - `UnitedHarvest/Core/BP_ThirdPersonGameMode` → ancien chemin `/Game/ThirdPerson/.../BP_ThirdPersonGameMode`.
-  - `BP_Block` → anciens `BP_BaseProp` et `BP_BaseItem`.
-  - `ThirdParty/CrystalAltar/Meshes/SM_CrystalAltarV2_Crystal` → ancien `/Game/Asset/CrystalAltar/Materials/M_CrystalAltar_Crystal`.
-
-**Fichiers / assets touchés**
-- Supprimés : `/Game/ThirdParty/FarmerPack/Animations/Props/anim_WheelBarrow_idle`, `anim_WheelBarrow_walk`, `/Game/ThirdParty/FarmerPack/Maps/Farmer`, `/Game/ThirdParty/FarmerPack/Props/props_BPs/WheelBarrow_BP`.
-
-**Sauvegardes d'origine**
-- `Saved/WheelBarrowBackup_20261218/FarmerPack/` (les 4 fichiers .uasset/.umap, même arborescence).
-
-**Reste à faire**
-- Relancer le packaging pour vérifier.
-- Recâbler les références cassées listées plus haut (ou supprimer `SKM_WheelBarrow` et `BP_Block` s'ils ne servent pas).
-
----
-
-## Nettoyage des références cassées (patates, CrystalAltar, brouette, BP_Block)
-
-**Ce qui a été fait**
-- `SKM_WheelBarrow` supprimé (son squelette pointait vers l'ancien dossier `/Game/Asset/3D_LOW_POLY_FarmerPack/`, ce qui risquait de refaire planter le cook). `SK_WheelBarrow_Skeleton` et `PA_WheelBarrow_PhysicsAsset` sont gardés : ils ne gardent qu'une référence d'aperçu (éditeur seulement) vers le mesh supprimé.
-- Les 5 meshes `SM_Patate_Stade_*` avaient tous leurs matériaux vides. Chaque slot a été rebranché sur le matériau du même nom dans `UnitedHarvest/World/Crops/Potato/Materials/` (`PdT_Tige`, `PdT_Feuille`, `PdT_FeuilleClaire`, `PdT_Petale`, `PdT_Coeur`, `PdT_FeuilleJaune`, `PdT_TigeSeche`, `PdT_Baie`).
-- `BP_Patate` : les 5 composants Stade_1 à Stade_5 avaient un mesh vide. Ils ont été rebranchés sur `SM_Patate_Stade_*`, puis le Blueprint a été compilé et sauvegardé. Ce Blueprint n'est utilisé nulle part (l'ancien système avant `ACropActor`).
-- `SM_CrystalAltarV2_Crystal` : matériau rebranché sur `/Game/ThirdParty/CrystalAltar/Materials/M_CrystalAltar_Crystal`.
-- `BP_Block` n'a PAS pu être supprimé : l'éditeur garde le fichier ouvert (« ForceDeleteObject failed », fichier verrouillé).
-- Laissé tel quel car sans risque pour le cook : `PA_Farmer_male_PhysicsAsset` (aperçu vers l'ancien `SKM_Farmer_male`) et `BP_ThirdPersonGameMode` (référence vers son propre ancien chemin `/Game/ThirdPerson/...`).
-
-**Fichiers / assets touchés**
-- Supprimé : `/Game/ThirdParty/FarmerPack/Props/SKM_WheelBarrow`.
-- Modifiés et sauvegardés : `SM_Patate_Stade_1_Germe`, `_2_Jeune_Pousse`, `_3_Croissance`, `_4_Floraison`, `_5_Maturite`, `BP_Patate`, `SM_CrystalAltarV2_Crystal`.
-
-**Sauvegardes d'origine**
-- `Saved/BrokenRefsBackup_20261218/` (les 9 .uasset avant modification, même arborescence que Content/, BP_Block compris).
-
-**Reste à faire**
-- BN : supprimer `BP_Block` dans le Content Browser (clic droit > Delete) ou après un redémarrage de l'éditeur.
-- BN : relancer le packaging Windows.
-
-
----
-
-## Packaging : suppression du dossier __TempCheck
-
-**Ce qui a été fait**
-- Après les corrections précédentes, le cook ne plante plus. Il échouait sur une seule erreur : `Package is unloadable: Content/__TempCheck/WBP_SettingMenu.uasset`. Ce fichier (131 octets) n'était pas un asset, mais un pointeur Git LFS copié là pour une vérification temporaire.
-- À la demande de BN, le dossier `Content/__TempCheck` a été supprimé. Rien ne l'utilisait.
-- `BP_Block` ne donne que des warnings au cook (parent introuvable), qui ne bloquent pas.
-
-**Fichiers touchés**
-- Supprimé : `Content/__TempCheck/` (pas de sauvegarde : le fichier ne contenait qu'un pointeur Git LFS).
-
-**Reste à faire**
-- BN : relancer le packaging Windows.
-- BN : supprimer `BP_Block` dans le Content Browser.
+
+---
+
+## Diagnostic : le packaging Windows échoue
+
+**Ce qui a été fait**
+- Lecture de l'Output Log (`Saved/Logs/United_Harvest.log`) des deux tentatives de packaging (Windows, Shipping).
+- Le code C++ compile sans erreur (37 actions, « Result: Succeeded »), y compris les nouveaux dossiers Farming, Dialogue, Save, Settings et Stats.
+- L'échec vient du cook. Il plante (assertion `!Hash.IsZero()` dans `AnimSequence.cpp`) sur `anim_WheelBarrow_idle` et `anim_WheelBarrow_walk` (`/Game/ThirdParty/FarmerPack/Animations/Props/`). Ces deux animations pointent encore vers l'ancien squelette `/Game/Asset/3D_LOW_POLY_FarmerPack/Props/SK_WheelBarrow_Skeleton`, qui n'existe plus depuis que le pack a été déplacé dans `ThirdParty/FarmerPack` (pas de redirecteur). Le squelette existe bien au nouvel endroit : `/Game/ThirdParty/FarmerPack/Props/SK_WheelBarrow_Skeleton`.
+- Deuxième problème, non bloquant : `BP_Block` a pour parent `/Game/ThirdPerson/Blueprints/Interaction/ItemData/Props/BP_BaseProp`, qui a été déplacé dans `/Game/UnitedHarvest/Items/Props/BP_BaseProp`. Aucun asset ne référence `BP_Block`.
+- Aucun asset ni code modifié.
+
+**Fichiers touchés**
+- Aucun (lecture seule).
+
+**Reste à faire**
+- Réassigner le squelette `SK_WheelBarrow_Skeleton` aux deux animations de brouette (ou les supprimer, ainsi que la map démo `FarmerPack/Maps/Farmer` et `WheelBarrow_BP` qui les utilisent), puis relancer le packaging.
+- Reparenter `BP_Block` sur `/Game/UnitedHarvest/Items/Props/BP_BaseProp`, ou le supprimer.
+
+---
+
+## Suppression des animations de brouette cassées
+
+**Ce qui a été fait**
+- À la demande de BN, suppression des assets démo du FarmerPack qui faisaient planter le cook : les deux animations de brouette (squelette introuvable), la map démo et le Blueprint de brouette qui les utilisaient. Aucun autre asset ne les référençait.
+- Sauvegarde des fichiers d'origine avant suppression.
+- Scan de tout `/Game` : d'autres assets pointent encore vers d'anciens chemins (dossiers déplacés sans redirecteur). Les assets cibles existent tous au nouvel endroit :
+  - `ThirdParty/FarmerPack/Props/SKM_WheelBarrow` → ancien squelette et physics asset dans `/Game/Asset/3D_LOW_POLY_FarmerPack/` (risque de plantage au cook, comme les anims).
+  - `ThirdParty/FarmerPack/Characters/Mesh/PA_Farmer_male_PhysicsAsset` → ancien `SKM_Farmer_male`.
+  - `SM_Patate_Stade_1` à `5` (`UnitedHarvest/World/Crops/Potato/Meshes`) → anciens matériaux `/Game/Asset/Potato/Materials/PdT_*`.
+  - `BP_Patate` → anciens meshes `/Game/Asset/Potato/Meshes/SM_Patate_Stade_*`.
+  - `UnitedHarvest/Core/BP_ThirdPersonGameMode` → ancien chemin `/Game/ThirdPerson/.../BP_ThirdPersonGameMode`.
+  - `BP_Block` → anciens `BP_BaseProp` et `BP_BaseItem`.
+  - `ThirdParty/CrystalAltar/Meshes/SM_CrystalAltarV2_Crystal` → ancien `/Game/Asset/CrystalAltar/Materials/M_CrystalAltar_Crystal`.
+
+**Fichiers / assets touchés**
+- Supprimés : `/Game/ThirdParty/FarmerPack/Animations/Props/anim_WheelBarrow_idle`, `anim_WheelBarrow_walk`, `/Game/ThirdParty/FarmerPack/Maps/Farmer`, `/Game/ThirdParty/FarmerPack/Props/props_BPs/WheelBarrow_BP`.
+
+**Sauvegardes d'origine**
+- `Saved/WheelBarrowBackup_20261218/FarmerPack/` (les 4 fichiers .uasset/.umap, même arborescence).
+
+**Reste à faire**
+- Relancer le packaging pour vérifier.
+- Recâbler les références cassées listées plus haut (ou supprimer `SKM_WheelBarrow` et `BP_Block` s'ils ne servent pas).
+
+---
+
+## Nettoyage des références cassées (patates, CrystalAltar, brouette, BP_Block)
+
+**Ce qui a été fait**
+- `SKM_WheelBarrow` supprimé (son squelette pointait vers l'ancien dossier `/Game/Asset/3D_LOW_POLY_FarmerPack/`, ce qui risquait de refaire planter le cook). `SK_WheelBarrow_Skeleton` et `PA_WheelBarrow_PhysicsAsset` sont gardés : ils ne gardent qu'une référence d'aperçu (éditeur seulement) vers le mesh supprimé.
+- Les 5 meshes `SM_Patate_Stade_*` avaient tous leurs matériaux vides. Chaque slot a été rebranché sur le matériau du même nom dans `UnitedHarvest/World/Crops/Potato/Materials/` (`PdT_Tige`, `PdT_Feuille`, `PdT_FeuilleClaire`, `PdT_Petale`, `PdT_Coeur`, `PdT_FeuilleJaune`, `PdT_TigeSeche`, `PdT_Baie`).
+- `BP_Patate` : les 5 composants Stade_1 à Stade_5 avaient un mesh vide. Ils ont été rebranchés sur `SM_Patate_Stade_*`, puis le Blueprint a été compilé et sauvegardé. Ce Blueprint n'est utilisé nulle part (l'ancien système avant `ACropActor`).
+- `SM_CrystalAltarV2_Crystal` : matériau rebranché sur `/Game/ThirdParty/CrystalAltar/Materials/M_CrystalAltar_Crystal`.
+- `BP_Block` n'a PAS pu être supprimé : l'éditeur garde le fichier ouvert (« ForceDeleteObject failed », fichier verrouillé).
+- Laissé tel quel car sans risque pour le cook : `PA_Farmer_male_PhysicsAsset` (aperçu vers l'ancien `SKM_Farmer_male`) et `BP_ThirdPersonGameMode` (référence vers son propre ancien chemin `/Game/ThirdPerson/...`).
+
+**Fichiers / assets touchés**
+- Supprimé : `/Game/ThirdParty/FarmerPack/Props/SKM_WheelBarrow`.
+- Modifiés et sauvegardés : `SM_Patate_Stade_1_Germe`, `_2_Jeune_Pousse`, `_3_Croissance`, `_4_Floraison`, `_5_Maturite`, `BP_Patate`, `SM_CrystalAltarV2_Crystal`.
+
+**Sauvegardes d'origine**
+- `Saved/BrokenRefsBackup_20261218/` (les 9 .uasset avant modification, même arborescence que Content/, BP_Block compris).
+
+**Reste à faire**
+- BN : supprimer `BP_Block` dans le Content Browser (clic droit > Delete) ou après un redémarrage de l'éditeur.
+- BN : relancer le packaging Windows.
+
+---
+
+## Packaging : suppression du dossier __TempCheck
+
+**Ce qui a été fait**
+- Après les corrections précédentes, le cook ne plante plus. Il échouait sur une seule erreur : `Package is unloadable: Content/__TempCheck/WBP_SettingMenu.uasset`. Ce fichier (131 octets) n'était pas un asset, mais un pointeur Git LFS copié là pour une vérification temporaire.
+- À la demande de BN, le dossier `Content/__TempCheck` a été supprimé. Rien ne l'utilisait.
+- `BP_Block` ne donne que des warnings au cook (parent introuvable), qui ne bloquent pas.
+
+**Fichiers touchés**
+- Supprimé : `Content/__TempCheck/` (pas de sauvegarde : le fichier ne contenait qu'un pointeur Git LFS).
+
+**Reste à faire**
+- BN : relancer le packaging Windows.
+- BN : supprimer `BP_Block` dans le Content Browser.

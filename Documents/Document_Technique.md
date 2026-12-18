@@ -1,10 +1,3 @@
-<img width="1080" height="560" alt="dialogue_pnj_vache" src="https://github.com/user-attachments/assets/378210cb-0608-42c9-953b-86c2b795a118" />
-<img width="1816" height="382" alt="dialogue_dt_dialoguelines" src="https://github.com/user-attachments/assets/917f7207-9bfb-48c5-9205-b56cdc4bed52" />
-<img width="1980" height="1150" alt="dialogue_bp_dialoguenpc" src="https://github.com/user-attachments/assets/bd4323ae-180d-4239-8800-35e8edb6cb00" />
-<img width="1522" height="580" alt="dialogue_boite_en_jeu" src="https://github.com/user-attachments/assets/e186a965-2087-4427-ad8f-bd077bee96ab" />
-<img width="1946" height="1292" alt="farming_da_crop_patate" src="https://github.com/user-attachments/assets/746fb229-04a2-4793-9927-da326a6b8f08" />
-<img width="1760" height="460" alt="farming_champs_stades_patate" src="https://github.com/user-attachments/assets/c97e4742-5bb3-4d4d-a2a4-b13754b36bad" />
-<img width="2020" height="790" alt="farming_bp_player_farminguse" src="https://github.com/user-attachments/assets/971efe4e-2d93-4326-b80b-8e5fe38d0167" />
 # Document Technique
 ## Architecture du projet
 Ce projet est réalisé de manière modulaire, ce qui sépare la logique de gameplay, les systèmes d'interaction, la physique et la présentation.
@@ -80,11 +73,17 @@ Le premier système de dialogue était entièrement en Blueprint : `BP_TestInter
 
 Il a donc été remplacé par un système en C++ piloté par les données, qui existait déjà dans le projet mais n'était utilisé par aucun PNJ. Il a été terminé puis branché sur un nouveau PNJ, `BP_DialogueNPC`.
 
+<img width="1080" height="560" alt="dialogue_pnj_vache" src="https://github.com/user-attachments/assets/378210cb-0608-42c9-953b-86c2b795a118" />
+
 ### Fonctionnement
 - **Les données** sont dans 4 DataTables (`DT_Dialogues`, `DT_DialogueLines`, `DT_DialogueChoices`, `DT_DialogueSpeakers`), qui peuvent être générées depuis des fichiers JSON. Écrire un dialogue ne demande plus de toucher à un Blueprint.
 - **`UDialogueSubsystem`** est le moteur : il lit les tables, gère les lignes, les choix, les flags (avec des conditions « requis » ou « interdit ») et les événements, ouvre et ferme le widget et bloque le joueur.
 - **`UDialogueComponent`** se pose sur n'importe quel PNJ. Il suffit de renseigner son `DialogueID`. Le PNJ appelle `Interact` sur ce composant depuis l'interface `BPI_Interact`, comme les autres objets interactifs.
 - **`UDialogueBoxWidget`** affiche le nom, le portrait, le texte et les boutons de choix.
+
+<img width="1816" height="382" alt="dialogue_dt_dialoguelines" src="https://github.com/user-attachments/assets/917f7207-9bfb-48c5-9205-b56cdc4bed52" />
+<img width="1980" height="1150" alt="dialogue_bp_dialoguenpc" src="https://github.com/user-attachments/assets/bd4323ae-180d-4239-8800-35e8edb6cb00" />
+<img width="1522" height="580" alt="dialogue_boite_en_jeu" src="https://github.com/user-attachments/assets/e186a965-2087-4427-ad8f-bd077bee96ab" />
 
 ```mermaid
 graph TD;
@@ -111,6 +110,8 @@ DialogueBoxWidget-->DialogueKeyBindings;
 ### Fonctionnement
 Avec la houe sélectionnée dans la hotbar, l'action Utiliser fait apparaître un champ labouré (`BP_TilledSoil`) sur la case visée par le `BP_InteractChecker`. Avec une graine sélectionnée, l'action Utiliser sème la plante dans ce champ, et la plante passe seule par ses stades de croissance (les 5 stades de la patate).
 
+<img width="1760" height="460" alt="farming_champs_stades_patate" src="https://github.com/user-attachments/assets/c97e4742-5bb3-4d4d-a2a4-b13754b36bad" />
+
 ```mermaid
 graph TD;
 BP_Player-->FarmingComponent;
@@ -130,6 +131,8 @@ CropActor-->CropDataAsset;
 | `ACropActor` | Une plante qui change de stade avec le temps. |
 | `UCropDataAsset` | Les données d'une culture : graine, stades, durées. |
 
+<img width="2020" height="790" alt="farming_bp_player_farminguse" src="https://github.com/user-attachments/assets/971efe4e-2d93-4326-b80b-8e5fe38d0167" />
+
 ### Pourquoi le système a été fait ainsi
 **Le labour part du joueur et non d'un objet du monde :** le `BP_InteractChecker` envoie `Use` seulement à un acteur déjà présent dans la case. Sur un sol vide, il n'y a aucun acteur à qui l'envoyer. Le labour est donc géré par un composant sur le joueur, `UFarmingComponent`.
 
@@ -140,6 +143,8 @@ CropActor-->CropDataAsset;
 **Une responsabilité par classe :** chaque classe ne connaît que ce dont elle a besoin. L'inventaire n'est jamais touché par le C++ : le composant renvoie un résultat (`Planted`) et c'est `BP_Player` qui retire la graine, comme il le fait déjà ailleurs.
 
 **Les cultures sont des données :** chaque culture est un Data Asset (`DA_Crop_Patate`) qui relie une graine à ses stades. Ajouter une nouvelle plante revient à créer un Data Asset, sans écrire de code.
+
+<img width="1946" height="1292" alt="farming_da_crop_patate" src="https://github.com/user-attachments/assets/746fb229-04a2-4793-9927-da326a6b8f08" />
 
 **Un registre plutôt que des collisions :** `UFarmPlotSubsystem` retrouve le champ d'une case directement, sans recherche dans le niveau. Il sert aussi au système de sauvegarde pour enregistrer les champs et leurs plantes.
 
